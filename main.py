@@ -9,31 +9,36 @@ ball = Entity(
     position = (4, 0, 0)
 )
 
+Cube.eternal = False
+
 def spawn_cube():
+    global cube
     cube = Entity(
         model='cube',
         color=color.azure,
         scale=2
     )
 
-Button(
-    text='Spawn Cube', 
-    parent=camera.ui, 
-    model=Default, 
-    radius=0.1, 
-    origin=(3.5, -8),
-    text_origin=(0, 0), 
-    text_size=1, 
-    text_color=Default, 
-    color=Default, 
-    collider='box', 
-    highlight_scale=1, 
-    scale=(0.20, 0.05),
-    disabled=False,
-    on_click=spawn_cube
+def delete_cube():
+    global cube
+    destroy(cube)
+
+button_dict = {
+    'Spawn Cube': spawn_cube,
+    'Delete Cube': delete_cube,
+}
+
+ButtonList(
+    button_dict=button_dict, 
+    button_height=3, 
+    width=0.5, 
+    popup=False, 
+    color=Button.default_color, 
+    highlight_color=color.white33, 
+    selected_color=color.azure, 
+    font=Text.default_font, 
+    clear_selected_on_enable=True
     )
-
-
 
 EditorCamera(
     rotation_speed=200, 
